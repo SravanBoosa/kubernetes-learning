@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: node-selector-pod
+  labels:
+      app: my-app
+spec:
+  template:
+    metadata:
+      name: node-selector-pod
+      labels:
+          app: my-app
+    spec:
+      nodeSelector:
+         node-type: worker
+      containers:
+        - name: nginx-container
+          image: nginx
+  replicas: 2
+  selector:
+    matchLabels:
+       app: my-app
